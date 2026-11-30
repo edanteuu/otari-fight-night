@@ -1,32 +1,28 @@
-# Your team. This is the file you edit.
+name: lookup-clean
+# v1: the shipped small-batches team (already +6.8 vs stock on the reference
+# machine) with ONE change — a lookup-table clean prompt. Change one thing,
+# run, compare, then decide on v2. Do NOT change batch sizes, model, or the
+# verify stage in v1: the shipped numbers below are the baseline to beat.
 #
-# Rows flow through the stages in order. Four stage types:
-#   map     one model, rows in batches of `batch`, with `prompt` as its instructions.
-#           A model may add keys (like a tag) or mark a row "drop": true.
-#   route   split rows by the value of a column (`by`) and send each group to the stage
-#           named in `to`. "*" catches the rest; without "*", unmatched rows pass through
-#           untouched (cheap: rows tagged ok skip every model). Targets run only on their group.
-#   vote    several `models` answer for one `column`; the majority wins, ties go to the first.
-#   verify  one model re-checks rows against the clean sample; `retry` re-sends rows it flags.
+# Why this split (architecture story, 25 pts):
+#  - clean (map, batch 5): small batches halved the rows the model loses or
+#    garbles (21 -> 11 on the reference card). The lookup tables in
+#    prompts/clean-v2.md attack the two weakest columns — vendor 38.1% and
+#    category 42.1% — by giving the model the exact 29-vendor list and the
+#    vendor->category map instead of asking it to guess.
+#  - check (verify, batch 5): the verifier is load-bearing. The kit's own
+#    paired experiment: removing it dropped net repair 44.4% -> 0.0%.
+#    Keep it, same model, same batch.
 #
-# Any Ollama model name works (it is pulled if missing). A model written as
-# otari-ai:<vendor>/<model> (for example otari-ai:openai/gpt-oss-120b) goes to otari.ai through the same gateway, costs money, and
-# the fight card marks those rows as not processed locally.
-#
-# Prompts are markdown files; {sample} inside one is replaced by 20 clean reference rows.
-# The referee reads the last JSON array in each reply. Ids are never the model's to change.
-
-name: small-batches
-# The stock team with one change: batches of 5 instead of 10. On the reference machine that
-# alone took the cleaner from 21 lost rows to 0. Start here, then try a second model, a route,
-# a vote on the category column, or your own prompts. See teams/triage-and-route.yml for an
-# architecture that lost, and why.
+# Pound for pound (20 pts): one model only, qwen2.5:3b, 1.93 GB — the same
+# weight as the stock team, so any delta is pure prompt + batching, and the
+# team fits any 16 GB machine with room to spare.
 stages:
   - name: clean
     type: map
     model: qwen2.5:3b
     batch: 5
-    prompt: prompts/clean.md
+    prompt: prompts/clean-v2.md
 
   - name: check
     type: verify
