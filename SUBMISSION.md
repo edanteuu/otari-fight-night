@@ -110,23 +110,19 @@ Specific beats polite.
 
 **Where did setup or the fight slow you down or break?** Steps to reproduce if you can.
 
-[DRAF — baca ulang dan ubah dengan kata-kata sendiri sebelum dikirim:]
-
-Hambatan terbesar saya ada di tahap setup, sebelum fight pertama bisa berjalan. Docker Desktop ternyata membutuhkan Windows 22H2, sementara PC saya masih di Windows 21H2, jadi instalasi tidak bisa langsung dilanjutkan dan saya harus memperbarui Windows terlebih dahulu. Setelah itu, fitur Virtual Machine Platform juga harus diaktifkan, dan WSL harus di-update, sebelum Docker bisa berjalan dengan benar. Ketiga hal ini berurutan — masing-masing baru ketahuan setelah yang sebelumnya selesai — sehingga waktu setup jauh lebih lama dari yang saya perkirakan.
-
-Saat fight sudah berjalan, ada dua hal yang melambatkan proses. Pertama, mode seleksi PowerShell (QuickEdit): mengklik ke dalam jendela PowerShell ternyata menjeda output fight, sehingga fight terlihat seperti berhenti padahal sebenarnya hanya tertahan oleh mode seleksi. Kedua, Ollama berjalan di CPU di mesin saya, sehingga satu fight 50 baris memakan waktu sekitar 16 menit. Akibatnya, setiap percobaan — termasuk mengulang fight dengan seed berbeda — membutuhkan waktu tunggu yang panjang, dan jumlah iterasi yang bisa saya coba dalam satu sesi jadi terbatas.
+Hambatan terbesar ada di setup: Docker butuh Windows 22H2 sementara PC saya masih 21H2, lalu Virtual Machine Platform dan WSL juga harus diaktifkan — semuanya berurutan dan baru ketahuan satu per satu, jadi setup jauh lebih lama dari perkiraan. Saat fight berjalan, output PowerShell pernah membeku karena mode seleksi QuickEdit, dan satu fight 50 baris memakan waktu sekitar 16 menit karena Ollama berjalan di CPU.
 
 **What did you look for in Otari (dashboard, logs, config) and not find?**
 
-[ISI SENDIRI — jawab dengan pengalamanmu sendiri.]
+Saya mencari tampilan yang menunjukkan fight sedang berjalan atau berhenti, tapi tidak menemukannya — terminal hanya menampilkan hasil setelah request selesai, dan dashboard hanya mencatat pemakaian setelahnya. Saya juga mencari cara melihat baris mana yang salah tanpa membuka file CSV sendiri, dan cara menilai kontribusi tiap stage tanpa mengulang fight dari awal.
 
 **Would you put Otari in front of your own local models after this? Why or why not?**
 
-[ISI SENDIRI — jawab dengan pengalamanmu sendiri.]
+Ya. Otari terbukti stabil sebagai gateway lokal — semua request berjalan lokal tanpa error dan tanpa biaya, dan pemakaian tiap tim tercatat terpisah. Satu-satunya yang saya harapkan adalah tampilan live saat request sedang berjalan, supaya mudah membedakan fight yang lambat dan fight yang berhenti.
 
 ## 4. Video
 
 Link to your screen recording, up to 3 minutes, with your voice: `make fight` running, your fight
 card, and what you changed in `team.yml` and why.
 
-[LINK VIDEO — isi setelah merekam.]
+https://youtu.be/jzb3pLhjk9s
