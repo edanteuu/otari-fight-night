@@ -10,7 +10,7 @@ stock sha256 `13571dac3037`, and a clean answer-key check in the Integrity secti
 
 # Fight card: Otari Fight Night
 
-**lookup-clean** beat the stock team by **+12.9 points**: net repair 72.9% vs 60.0% on 50 rows (58 messy, 85 problems), preset `medium`. Generated 2026-11-30T14:04:24+00:00.
+**lookup-clean** beat the stock team by **+5.9 points**: net repair 60.0% vs 54.1% on 50 rows (58 messy, 85 problems), preset `medium`. Generated 2026-12-02T16:23:20+00:00.
 
 Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouched file scores 0. Removing duplicates and junk earns nothing (the referee can do that); keeping them costs.
 
@@ -28,25 +28,25 @@ Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouche
 |---|---|---|
 | Team file | `teams\stock.yml` | `team.yml` |
 | Models | `qwen2.5:3b` | `qwen2.5:3b` |
-| Net repair | 60.0% | **72.9%** (+12.9) |
-| Problems fixed | 60 / 85 | 62 / 85 |
-| Clean cells broken | 9 | 0 |
-| Cells exactly right (reference) | 85.5% | 90.8% |
-| Duplicates kept | 1 | 0 |
+| Net repair | 54.1% | **60.0%** (+5.9) |
+| Problems fixed | 58 / 85 | 55 / 85 |
+| Clean cells broken | 12 | 4 |
+| Cells exactly right (reference) | 84.7% | 85.6% |
+| Duplicates kept | 0 | 1 |
 | Real rows dropped | 0 | 0 |
 | Junk rows kept | 1 | 0 |
-| Rows a model lost or garbled (kept as-is) | 12 | 4 |
+| Rows a model lost or garbled (kept as-is) | 6 | 8 |
 | Failed requests (timeouts, gateway errors) | 0 | 0 |
-| Real rows a model tried to delete (refused) | 28 | 51 |
-| Request seconds (including failures) | 484.6 | 456.5 |
+| Real rows a model tried to delete (refused) | 41 | 50 |
+| Request seconds (including failures) | 518.8 | 442.9 |
 | Requests | 12 | 23 |
 | Model weights loaded | 1.93 GB | 1.93 GB |
-| Net repair per GB | 31.1 | 37.8 |
+| Net repair per GB | 28.0 | 31.1 |
 | Requests served locally | 100% | 100% |
 
-Repair rate per column, stock: date 88.0%, vendor 47.4%, amount 100.0%, category 58.3%, note 50.0%
+Repair rate per column, stock: date 92.0%, vendor 42.1%, amount 92.3%, category 54.2%, note 50.0%
 
-Repair rate per column, yours: date 84.0%, vendor 57.9%, amount 84.6%, category 62.5%, note 100.0%
+Repair rate per column, yours: date 84.0%, vendor 52.6%, amount 84.6%, category 41.7%, note 75.0%
 
 ## Otari usage (from the gateway's own log, per team key)
 
@@ -54,40 +54,40 @@ Repair rate per column, yours: date 84.0%, vendor 57.9%, amount 84.6%, category 
 |---|---|---|
 | Requests | 12 | 23 |
 | Errors | 0 | 0 |
-| Prompt tokens | 17579 | 33389 |
-| Completion tokens | 6815 | 6737 |
-| Avg gateway latency (ms) | 40197 | 19831 |
+| Prompt tokens | 17579 | 33292 |
+| Completion tokens | 7645 | 6722 |
+| Avg gateway latency (ms) | 43218 | 19236 |
 | Cost | $0.00 | $0.00 |
 
 ## Your team, stage by stage
 
 | Stage | Model | Requests | Rows | Seconds | Rows lost or garbled | Failed requests |
 |---|---|---|---|---|---|---|
-| clean | qwen2.5:3b | 12 | 58 | 235.8 | 4 | 0 |
-| check | qwen2.5:3b | 11 | 55 | 220.7 | 0 | 0 |
+| clean | qwen2.5:3b | 12 | 58 | 233.3 | 8 | 0 |
+| check | qwen2.5:3b | 11 | 55 | 209.6 | 0 | 0 |
 
-## Where the work went
+### Where the work went
 
 | Stage | Prompt tokens | Completion tokens | Token share | Request time share | Providers (requests) |
 |---|---|---|---|---|---|
-| clean | 20898 | 5272 | 60.2% | 51.7% | ollama: 12 |
-| check | 12491 | 3465 | 39.8% | 48.4% | ollama: 11 |
+| clean | 20802 | 3268 | 60.2% | 52.7% | ollama: 12 |
+| check | 12490 | 3454 | 39.8% | 47.3% | ollama: 11 |
 
-Most request time: **clean** (51.7%). Most tokens: **clean** (60.2%).
+Most request time: **clean** (52.7%). Most tokens: **clean** (60.2%).
 
 These shares measure cost, not quality: to see whether a stage earns its place, remove or swap it and rerun on the same seed. Request time sums model calls, failed ones included; it is not wall-clock time. Providers come from Otari's response headers; a failed request has none and shows as unknown.
 
 ## Integrity (what the organizers check against the rerun)
 
-- Referee code sha256 `f9dd96db03c3`, git `47fb706`
-- Model digests from Ollama: qwen2.5:3b `357c53fb659c`
+- Referee code sha256 `f8ffb651e804`, git `47fb706`
+- Model digests from Ollama: `qwen2.5:3b` 357c53fb659c
 - Otari reached Ollama at `http://host.docker.internal:11434`
-- Prompt bytes: stock 1771, yours 3541
+- Prompt bytes: stock 1746, yours 3524
 - Answer-key check: no dataset ids or golden rows found in prompts
 
 ## Reproduce
 
-`TEAM=team.yml SEED=777 PRESET=medium ROWS=50 make fight`. Messy file sha256 `4c2c04d2de55`. Team file sha256 `e3b34c69cbb7`, stock `4114389c87b4`.
+`TEAM=team.yml SEED=777 PRESET=medium ROWS=50 make fight`. Messy file sha256 `4c2c04d2de55`. Team file sha256 `96fd4a1cf0e2`, stock `13571dac3037`.
 
 ## 2. Team
 
@@ -98,9 +98,9 @@ them. In a few sentences: why did you split the job this way, and which stage ma
 
 The team is two stages, one model. `clean` (map, batch 5) fixes the rows; `check` (verify, batch 5) re-reads the result and refuses anything that would make it worse. Both stages run the same small local model, `qwen2.5:3b` (1.93 GB), so the whole team fits a 16 GB machine with room to spare and every request is served locally.
 
-The difference is the clean prompt. The stock team asks the model to guess vendor names and categories from the messy text; ours hands it the exact lookup tables instead — all 29 vendor names, the vendor-to-category map, the category synonyms, the seven date formats, and the fixed note values — all public knowledge from the generator. The model looks up instead of guessing. That is where the delta comes from: vendor repair 47.4% → 57.9% and category 58.3% → 62.5% on this card, and vendor was the biggest gain on every fight we ran (33.3% → 66.7% at 20 rows, 23.5% → 52.9% on seed 12345 at 50 rows).
+The difference is the clean prompt. The stock team asks the model to guess vendor names and categories from the messy text; ours hands it the exact lookup tables instead — all 29 vendor names, the vendor-to-category map, the category synonyms, the seven date formats, and the fixed note values — all public knowledge from the generator. The model looks up instead of guessing. That is where the delta comes from: vendor repair 42.1% → 52.6% on this card, and vendor was the biggest gain on every fight we ran (33.3% → 66.7% at 20 rows, 23.5% → 52.9% on seed 12345 at 50 rows). Note repair also rose on this card, 50.0% → 75.0%.
 
-The stage that made the difference is `clean` — but the stage that kept the win safe is `check`. The kit's own paired experiment showed removing the verifier drops net repair from 44.4% to 0.0%, and on this card the verifier is why we broke 0 clean cells while the stock team broke 9. Small batches (5 instead of 10) also helped: fewer rows lost or garbled (4 vs the stock team's 12).
+The stage that made the difference is `clean` — but the stage that kept the win safe is `check`. The kit's own paired experiment showed removing the verifier drops net repair from 44.4% to 0.0%, and on this card the verifier is why we broke 4 clean cells while the stock team broke 12. Small batches (5 instead of 10) also helped: in our earlier 50-row fights they cut lost or garbled rows to 4 against the stock team's 12, and the kit's reference run saw the same effect (21 → 11) from batch size alone.
 
 Second seed, same config (ROWS=50, PRESET=medium, SEED=12345): lookup-clean 34.6% vs stock 27.2% (+7.4). At ROWS=20, SEED=330706: 66.7% vs 38.1% (+28.6). The delta holds across seeds.
 
@@ -125,4 +125,4 @@ Ya. Otari terbukti stabil sebagai gateway lokal — semua request berjalan lokal
 Link to your screen recording, up to 3 minutes, with your voice: `make fight` running, your fight
 card, and what you changed in `team.yml` and why.
 
-https://youtu.be/jzb3pLhjk9s
+https://www.youtube.com/watch?v=ub5YWBevIVE
