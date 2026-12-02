@@ -1,20 +1,20 @@
 name: lookup-clean
 # v1: the shipped small-batches team (already +6.8 vs stock on the reference
-# machine) with ONE change — a lookup-table clean prompt. Change one thing,
+# machine) with ONE change - a lookup-table clean prompt. Change one thing,
 # run, compare, then decide on v2. Do NOT change batch sizes, model, or the
 # verify stage in v1: the shipped numbers below are the baseline to beat.
 #
 # Why this split (architecture story, 25 pts):
 #  - clean (map, batch 5): small batches halved the rows the model loses or
 #    garbles (21 -> 11 on the reference card). The lookup tables in
-#    prompts/clean-v2.md attack the two weakest columns — vendor 38.1% and
-#    category 42.1% — by giving the model the exact 29-vendor list and the
+#    prompts/clean-v2.md attack the two weakest columns - vendor 38.1% and
+#    category 42.1% - by giving the model the exact 29-vendor list and the
 #    vendor->category map instead of asking it to guess.
 #  - check (verify, batch 5): the verifier is load-bearing. The kit's own
 #    paired experiment: removing it dropped net repair 44.4% -> 0.0%.
 #    Keep it, same model, same batch.
 #
-# Pound for pound (20 pts): one model only, qwen2.5:3b, 1.93 GB — the same
+# Pound for pound (20 pts): one model only, qwen2.5:3b, 1.93 GB - the same
 # weight as the stock team, so any delta is pure prompt + batching, and the
 # team fits any 16 GB machine with room to spare.
 stages:
